@@ -1,27 +1,25 @@
 #include "BoardGame_Framework.h"
-#include "XO_Game.h"
 #include "InfinityXO.h"
-#include "Memory_Board.h"
-#include "Memory_UI.h"
+#include "Memory_XO.h"
 #include <iostream>
 #include <limits>
 
 void play_infinity_xo() {
-    auto ui = std::make_shared<InfinityXOUI>() ;
-    auto board = std::make_shared<InfinityXOBoard>() ;
-    auto players = ui->setup_players() ;
+    auto ui = std::make_shared<InfinityXOUI>();
+    auto board = std::make_shared<InfinityXOBoard>();
+    auto players = ui->setup_players();
 
-    bgf::GameEngine<char> game(board, players, ui) ;
-    game.run() ;
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
 
 void play_memory() {
-    auto ui = std::make_shared<MemoryConsoleUI>() ;
-    auto board = std::make_shared<Memory_Board>() ;
-    auto players = ui->setup_players() ;
+    auto ui = std::make_shared<MemoryConsoleUI>();
+    auto board = std::make_shared<Memory_Board>();
+    auto players = ui->setup_players();
 
-    bgf::GameEngine<char> game(board, players, ui) ;
-    game.run() ;
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
 
 int main() {
@@ -31,29 +29,30 @@ int main() {
             << "==============================\n"
             << "1. Infinity X-O (3x3)\n"
             << "2. Memory X-O (3x3)\n"
-            << "0. Exit\n"
+            << "3. Exit\n"
             << "Choose a game: ";
 
         int choice;
         if (!(std::cin >> choice)) {
-            std::cin.clear() ;
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n') ;
-            continue ;
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            continue;
         }
 
-        if (choice == 0) break ;
+        if (choice == 3) break;
 
         switch (choice) {
         case 1:
             play_infinity_xo();
-            break ;
+            break;
         case 2:
             play_memory();
-            break ;
+            break;
+
         default:
-            std::cout << "Invalid choice. Try again.\n" ;
-            break ;
+            std::cout << "Invalid choice. Try again.\n";
+            break;
         }
     }
-    return 0 ;
+    return 0;
 }
