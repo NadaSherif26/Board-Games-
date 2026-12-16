@@ -1,11 +1,16 @@
 #include "BoardGame_Framework.h"
-#include "Misere_Tic_Tac_Toe.h" 
+#include "Misere_Tic_Tac_Toe.h"
 #include "InfinityXO.h"
 #include "Memory_XO.h"
+#include "FiveByFive_Board.h"
+#include "FiveByFive_UI.h"
+#include "Word_Board.h"
+#include "Word_UI.h"
 #include <iostream>
 #include <limits>
+#include <memory>
 
-void play_misere_xo(){
+void play_misere_xo() {
     auto ui = std::make_shared<Misere_Tic_Tac_Toe_ConsoleUI>();
     auto board = std::make_shared<Misere_Tic_Tac_Toe_Board>();
     auto players = ui->setup_players();
@@ -32,11 +37,31 @@ void play_memory() {
     game.run();
 }
 
+void play_five_by_five() {
+    auto ui = std::make_shared<FiveByFive_ConsoleUI>();
+    auto board = std::make_shared<FiveByFive_Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_word_xo() {
+    auto ui = std::make_shared<Word_ConsoleUI>();
+    auto board = std::make_shared<Word_Board>("dic.txt");
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
             << "==============================\n"
+            << "3. 5x5 Tic-Tac-Toe\n"
+            << "4. Word Tic-Tac-Toe\n"
             << "5. Misere Tic-Tac-Toe\n"
             << "11. Infinity Tic-Tac-Toe\n"
             << "13. Memory Tic-Tac-Toe\n"
@@ -53,20 +78,25 @@ int main() {
         if (choice == 0) break;
 
         switch (choice) {
-            case 5:
-                play_misere_xo();
-                break;
-            case 11:
-                play_infinity_xo();
-                break;
-            case 13:
-                play_memory();
-                break;
-
-            default:
-                std::cout << "Invalid choice. Try again.\n";
-                break;
-            }
+        case 3:
+            play_five_by_five();
+            break;
+        case 4:
+            play_word_xo();
+            break;
+        case 5:
+            play_misere_xo();
+            break;
+        case 11:
+            play_infinity_xo();
+            break;
+        case 13:
+            play_memory();
+            break;
+        default:
+            std::cout << "Invalid choice. Try again.\n";
+            break;
         }
+    }
     return 0;
 }
