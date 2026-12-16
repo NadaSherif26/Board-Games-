@@ -1,12 +1,15 @@
+
 #include "BoardGame_Framework.h"
 #include "Misere_Tic_Tac_Toe.h"
-#include "Diamond_Tic_Tac_Toe.h" 
+#include "Diamond_Tic_Tac_Toe.h"
 #include "InfinityXO.h"
 #include "Memory_XO.h"
 #include "FiveByFive_Board.h"
 #include "FiveByFive_UI.h"
 #include "Word_Board.h"
 #include "Word_UI.h"
+#include "FourByFour.h"
+#include "Pyramid_XO.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -65,6 +68,24 @@ void play_memory() {
     game.run();
 }
 
+void play_four_by_four() {
+    auto ui = std::make_shared<FourByFourConsoleUI>();
+    auto board = std::make_shared<FourByFourBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_pyramid() {
+    auto ui = std::make_shared<PyramidConsoleUI>();
+    auto board = std::make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -74,49 +95,64 @@ int main() {
             << "4. Word Tic-Tac-Toe\n"
             << "5. Misere Tic-Tac-Toe\n"
             << "6. Diamond Tic-Tac-Toe\n"
+            << "7. Four By Four Tic-Tac-Toe\n"
+            << "8. Pyramid Tic-Tac-Toe\n"
             << "11. Infinity Tic-Tac-Toe\n"
             << "13. Memory Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
         int choice;
+
         if (!(std::cin >> choice)) {
             std::cin.clear();
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cin.ignore(
+                std::numeric_limits<std::streamsize>::max(), '\n'
+            );
             continue;
         }
 
-        if (choice == 0) break;
+        if (choice == 0)
+            break;
 
         switch (choice) {
         case 3:
             play_five_by_five();
             break;
-            
+
         case 4:
             play_word_xo();
             break;
-            
+
         case 5:
             play_misere_xo();
             break;
-            
-         case 6:
-            play_diamond_xo() ;
+
+        case 6:
+            play_diamond_xo();
             break;
-            
+
+        case 7:
+            play_four_by_four();
+            break;
+
+        case 8:
+            play_pyramid();
+            break;
+
         case 11:
             play_infinity_xo();
             break;
-            
+
         case 13:
             play_memory();
             break;
-            
+
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
         }
     }
+
     return 0;
 }
