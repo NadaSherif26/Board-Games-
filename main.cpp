@@ -9,6 +9,7 @@
 #include "Word_UI.h"
 #include "FourByFour.h"
 #include "Pyramid_XO.h"
+#include "Numerical_XO.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -67,6 +68,15 @@ void play_pyramid() {
     game.run();
 }
 
+void play_numerical() {
+    auto ui = std::make_shared<NumericalUI>();
+    auto board = std::make_shared<NumericalBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<int> game(board, players, ui);
+    game.run();
+}
+
 void play_infinity_xo() {
     auto ui = std::make_shared<InfinityXOUI>();
     auto board = std::make_shared<InfinityXOBoard>();
@@ -96,6 +106,7 @@ int main() {
             << "6. Diamond Tic-Tac-Toe\n"
             << "7. Four By Four Tic-Tac-Toe\n"
             << "8. Pyramid Tic-Tac-Toe\n"
+            << "9. Numerical Tic-Tac-Toe\n"
             << "11. Infinity Tic-Tac-Toe\n"
             << "13. Memory Tic-Tac-Toe\n"
             << "0. Exit\n"
@@ -104,6 +115,7 @@ int main() {
         int choice;
 
         if (!(std::cin >> choice)) {
+            if (std::cin.eof()) break;
             std::cin.clear();
             std::cin.ignore(
                 std::numeric_limits<std::streamsize>::max(), '\n'
@@ -137,6 +149,10 @@ int main() {
 
         case 8:
             play_pyramid();
+            break;
+
+        case 9:
+            play_numerical();
             break;
 
         case 11:
