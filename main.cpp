@@ -1,4 +1,3 @@
-
 #include "BoardGame_Framework.h"
 #include "Misere_Tic_Tac_Toe.h"
 #include "Diamond_Tic_Tac_Toe.h"
@@ -32,15 +31,6 @@ void play_word_xo() {
     game.run();
 }
 
-void play_diamond_xo() {
-    auto ui = std::make_shared<Diamond_Tic_Tac_Toe_ConsoleUI>();
-    auto board = std::make_shared<Diamond_Tic_Tac_Toe_Board>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-
 void play_misere_xo() {
     auto ui = std::make_shared<Misere_Tic_Tac_Toe_ConsoleUI>();
     auto board = std::make_shared<Misere_Tic_Tac_Toe_Board>();
@@ -50,18 +40,9 @@ void play_misere_xo() {
     game.run();
 }
 
-void play_infinity_xo() {
-    auto ui = std::make_shared<InfinityXOUI>();
-    auto board = std::make_shared<InfinityXOBoard>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-
-void play_memory() {
-    auto ui = std::make_shared<MemoryConsoleUI>();
-    auto board = std::make_shared<Memory_Board>();
+void play_diamond_xo() {
+    auto ui = std::make_shared<Diamond_Tic_Tac_Toe_ConsoleUI>();
+    auto board = std::make_shared<Diamond_Tic_Tac_Toe_Board>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -80,6 +61,24 @@ void play_four_by_four() {
 void play_pyramid() {
     auto ui = std::make_shared<PyramidConsoleUI>();
     auto board = std::make_shared<PyramidBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_infinity_xo() {
+    auto ui = std::make_shared<InfinityXOUI>();
+    auto board = std::make_shared<InfinityXOBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_memory() {
+    auto ui = std::make_shared<MemoryConsoleUI>();
+    auto board = std::make_shared<Memory_Board>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
