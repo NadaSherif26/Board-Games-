@@ -70,6 +70,19 @@ bool Word_Board::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
+bool Word_Board::undo_move(const bgf::Move<char>& move) {
+    int x = move.get_x();
+    int y = move.get_y();
+
+    if (!in_bounds(x, y) || board[x][y] == BLANK || n_moves <= 0) {
+        return false;
+    }
+
+    board[x][y] = BLANK;
+    --n_moves;
+    return true;
+}
+
 bool Word_Board::is_win(const bgf::Player<char>& player) const {
     (void)player;
     return has_any_valid_word();
@@ -77,6 +90,10 @@ bool Word_Board::is_win(const bgf::Player<char>& player) const {
 
 bool Word_Board::is_draw(const bgf::Player<char>& player) const {
     return (n_moves == 9 && !is_win(player));
+}
+
+std::unique_ptr<bgf::Board<char>> Word_Board::clone() const {
+    return std::make_unique<Word_Board>(*this);
 }
 
 std::vector<bgf::Move<char>> Word_Board::get_valid_moves(char symbol) const {
