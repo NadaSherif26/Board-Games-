@@ -22,6 +22,19 @@ bool FiveByFive_Board::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
+bool FiveByFive_Board::undo_move(const bgf::Move<char>& move) {
+    int x = move.get_x();
+    int y = move.get_y();
+
+    if (!in_bounds(x, y) || board[x][y] == BLANK || n_moves <= 0) {
+        return false;
+    }
+
+    board[x][y] = BLANK;
+    --n_moves;
+    return true;
+}
+
 int FiveByFive_Board::count_three_in_a_row(char symbol) const {
     int count = 0;
 
@@ -91,6 +104,10 @@ bool FiveByFive_Board::is_draw(const bgf::Player<char>& player) const {
     char opp_sym = (current_sym == 'X') ? 'O' : 'X';
 
     return count_three_in_a_row(current_sym) == count_three_in_a_row(opp_sym);
+}
+
+std::unique_ptr<bgf::Board<char>> FiveByFive_Board::clone() const {
+    return std::make_unique<FiveByFive_Board>(*this);
 }
 
 std::vector<bgf::Move<char>> FiveByFive_Board::get_valid_moves(char symbol) const {
