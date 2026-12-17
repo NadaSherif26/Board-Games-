@@ -98,8 +98,8 @@ void play_memory() {
 }
 
 void play_sus() {
-    auto ui = std::make_shared<SUS_UI>();
-    auto board = std::make_shared<SUS_Board>();
+    auto ui = std::make_shared<SUSUI>();
+    auto board = std::make_shared<SUSBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
