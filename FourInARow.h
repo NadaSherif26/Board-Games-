@@ -4,6 +4,7 @@
 #include <memory>
 #include <optional>
 #include <vector>
+#include <string>
 
 class FourInARowBoard : public bgf::Board<char> {
 public:
@@ -12,6 +13,19 @@ public:
     bool is_win(const bgf::Player<char>& player) const override;
     bool is_draw(const bgf::Player<char>& player) const override;
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+    std::unique_ptr<bgf::Board<char>> clone() const override;
+
+    bool check_win_for_symbol(char sym) const;
+    int evaluate_board(char mySymbol, char oppSymbol) const;
+};
+
+class FourInARowSmartPlayer : public bgf::Player<char> {
+private:
+    int minimax(FourInARowBoard& board, int depth, int alpha, int beta, bool isMaximizing, char mySymbol, char oppSymbol);
+
+public:
+    FourInARowSmartPlayer(std::string name, char symbol);
+    std::optional<bgf::Move<char>> choose_move() override;
 };
 
 class FourInARowUI : public bgf::ConsoleUI<char> {
