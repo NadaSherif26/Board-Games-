@@ -2,10 +2,6 @@
 #include <iostream>
 #include <limits>
 
-// ==========================================
-// InfinityXOBoard Implementation
-// ==========================================
-
 InfinityXOBoard::InfinityXOBoard() : bgf::Board<char>(3, 3, ' ') {}
 
 bool InfinityXOBoard::update_board(const bgf::Move<char>& move) {
@@ -17,14 +13,12 @@ bool InfinityXOBoard::update_board(const bgf::Move<char>& move) {
         return false;
     }
 
-
     board[r][c] = sym;
     n_moves++;
 
     auto& active_queue = (sym == 'X') ? x_moves : o_moves;
     active_queue.push_back({r, c});
 
-    
     if (active_queue.size() > 3) {
         auto oldest = active_queue.front();
         board[oldest.first][oldest.second] = ' ';
@@ -37,25 +31,18 @@ bool InfinityXOBoard::update_board(const bgf::Move<char>& move) {
 bool InfinityXOBoard::is_win(const bgf::Player<char>& player) const {
     char sym = player.get_symbol();
 
-   
     for (int i = 0; i < 3; ++i) {
-        if (board[i][0] == sym && board[i][1] == sym && board[i][2] == sym)
-            return true;
-        if (board[0][i] == sym && board[1][i] == sym && board[2][i] == sym)
-            return true;
+        if (board[i][0] == sym && board[i][1] == sym && board[i][2] == sym) return true;
+        if (board[0][i] == sym && board[1][i] == sym && board[2][i] == sym) return true;
     }
 
-    
-    if (board[0][0] == sym && board[1][1] == sym && board[2][2] == sym)
-        return true;
-    if (board[0][2] == sym && board[1][1] == sym && board[2][0] == sym)
-        return true;
+    if (board[0][0] == sym && board[1][1] == sym && board[2][2] == sym) return true;
+    if (board[0][2] == sym && board[1][1] == sym && board[2][0] == sym) return true;
 
     return false;
 }
 
-bool InfinityXOBoard::is_draw(const bgf::Player<char>& player) const {
-   
+bool InfinityXOBoard::is_draw(const bgf::Player<char>&) const {
     return false;
 }
 
@@ -71,17 +58,13 @@ std::vector<bgf::Move<char>> InfinityXOBoard::get_valid_moves(char symbol) const
     return moves;
 }
 
-// ==========================================
-// InfinityXOUI Implementation
-// ==========================================
-
 InfinityXOUI::InfinityXOUI() : bgf::ConsoleUI<char>(3) {}
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2> InfinityXOUI::setup_players() {
     std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
     char symbols[2] = {'X', 'O'};
 
-    display_message("=== Welcome to Infinity Tic-Tac-Toe! ===");
+    display_message("=== Welcome to Infinity Tic-Tac-Toe! (Enter -1 -1 to quit to menu) ===");
 
     for (int i = 0; i < 2; ++i) {
         std::string label = "Player " + std::to_string(i + 1) + " (" + symbols[i] + ")";
@@ -90,9 +73,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> InfinityXOUI::setup_players() 
         int choice = 0;
         while (true) {
             std::cout << "Choose " << label << " type:\n1. Human\n2. Random Computer\n> ";
-            if (std::cin >> choice && (choice == 1 || choice == 2)) {
-                break;
-            }
+            if (std::cin >> choice && (choice == 1 || choice == 2)) break;
             std::cout << "Invalid choice. Enter 1 or 2: ";
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -111,8 +92,9 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> InfinityXOUI::setup_players() 
 std::optional<bgf::Move<char>> InfinityXOUI::get_human_move(const bgf::Player<char>& player) {
     int r, c;
     while (true) {
-        std::cout << player.get_name() << " (" << player.get_symbol() << "), enter your move (row and col from 0 to 2): ";
+        std::cout << player.get_name() << " (" << player.get_symbol() << "), enter row and col (0-2): ";
         if (std::cin >> r >> c) {
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             return bgf::Move<char>(r, c, player.get_symbol());
         }
         std::cout << "Invalid input. Please enter two numbers.\n";
