@@ -97,11 +97,31 @@ void play_memory() {
     game.run();
 }
 
+void play_sus() {
+    auto ui = std::make_shared<SUS_UI>();
+    auto board = std::make_shared<SUS_Board>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
+void play_four_in_a_row() {
+    auto ui = std::make_shared<FourInARowUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
             << "==============================\n"
+            << "1. SUS\n"
+            << "2. Four-in-a-row\n"
             << "3. 5x5 Tic-Tac-Toe\n"
             << "4. Word Tic-Tac-Toe\n"
             << "5. Misere Tic-Tac-Toe\n"
@@ -125,10 +145,19 @@ int main() {
             continue;
         }
 
-        if (choice == 0)
+       if (choice == 0)
             break;
 
         switch (choice) {
+
+        case 1:
+            play_sus();
+            break;
+
+        case 2:
+            play_four_in_a_row();
+            break;
+            
         case 3:
             play_five_by_five();
             break;
