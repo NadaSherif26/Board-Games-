@@ -10,6 +10,8 @@
 #include "FourByFour.h"
 #include "Pyramid_XO.h"
 #include "Numerical_XO.h"
+#include "SUS_Game.h"
+#include "FourInARow.h"
 #include <iostream>
 #include <limits>
 #include <memory>
