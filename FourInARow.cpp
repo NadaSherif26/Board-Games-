@@ -11,7 +11,6 @@ bool FourInARowBoard::update_board(const bgf::Move<char>& move) {
 
     if (col < 0 || col >= 7) return false;
 
-    // بننزل لأول صف فاضي من تحت في العمود ده
     for (int r = 5; r >= 0; --r) {
         if (board[r][col] == ' ') {
             board[r][col] = sym;
@@ -19,7 +18,7 @@ bool FourInARowBoard::update_board(const bgf::Move<char>& move) {
             return true;
         }
     }
-    return false; // العمود مليان
+    return false; 
 }
 
 bool FourInARowBoard::check_win_for_symbol(char sym) const {
@@ -31,7 +30,7 @@ bool FourInARowBoard::check_win_for_symbol(char sym) const {
                 return true;
         }
     }
-    // Vertical
+   
     for (int r = 0; r < 3; ++r) {
         for (int c = 0; c < 7; ++c) {
             if (board[r][c] == sym && board[r+1][c] == sym &&
@@ -70,7 +69,7 @@ std::vector<bgf::Move<char>> FourInARowBoard::get_valid_moves(char symbol) const
     std::vector<bgf::Move<char>> moves;
     for (int c = 0; c < 7; ++c) {
         if (board[0][c] == ' ') {
-            // بنجيب أقل صف فاضي في العمود
+        
             for (int r = 5; r >= 0; --r) {
                 if (board[r][c] == ' ') {
                     moves.emplace_back(r, c, symbol);
@@ -89,7 +88,6 @@ std::unique_ptr<bgf::Board<char>> FourInARowBoard::clone() const {
 int FourInARowBoard::evaluate_board(char mySymbol, char oppSymbol) const {
     int score = 0;
 
-    // تفضيل العمود اللي في النص (أفضل استراتيجية في Connect 4)
     for (int r = 0; r < 6; ++r) {
         if (board[r][3] == mySymbol) score += 3;
     }
