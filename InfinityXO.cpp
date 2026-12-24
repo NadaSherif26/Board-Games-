@@ -89,16 +89,34 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> InfinityXOUI::setup_players() 
     return players;
 }
 
-std::optional<bgf::Move<char>> InfinityXOUI::get_human_move(const bgf::Player<char>& player) {
+std::optional<bgf::Move<char>> InfinityXOUI::get_human_move(
+    const bgf::Player<char>& player) {
+
     int r, c;
+
     while (true) {
-        std::cout << player.get_name() << " (" << player.get_symbol() << "), enter row and col (0-2): ";
+        std::cout << player.get_name() << " ("
+                  << player.get_symbol()
+                  << "), enter row and col (0-2), or -1 -1 to quit: ";
+
         if (std::cin >> r >> c) {
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cin.ignore(
+                std::numeric_limits<std::streamsize>::max(), '\n'
+            );
+
+           
+            if (r == -1 && c == -1) {
+                throw InfinityXOQuit{};
+            }
+
             return bgf::Move<char>(r, c, player.get_symbol());
         }
+
         std::cout << "Invalid input. Please enter two numbers.\n";
+
         std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cin.ignore(
+            std::numeric_limits<std::streamsize>::max(), '\n'
+        );
     }
 }
