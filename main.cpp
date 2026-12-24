@@ -85,7 +85,13 @@ void play_infinity_xo() {
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
-    game.run();
+
+    try {
+        game.run();
+    }
+    catch (const InfinityXOQuit&) {
+        std::cout << "\nReturning to main menu...\n";
+    }
 }
 
 void play_memory() {
