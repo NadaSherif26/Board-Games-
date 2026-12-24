@@ -32,12 +32,18 @@ bool InfinityXOBoard::is_win(const bgf::Player<char>& player) const {
     char sym = player.get_symbol();
 
     for (int i = 0; i < 3; ++i) {
-        if (board[i][0] == sym && board[i][1] == sym && board[i][2] == sym) return true;
-        if (board[0][i] == sym && board[1][i] == sym && board[2][i] == sym) return true;
+        if (board[i][0] == sym && board[i][1] == sym && board[i][2] == sym)
+            return true;
+
+        if (board[0][i] == sym && board[1][i] == sym && board[2][i] == sym)
+            return true;
     }
 
-    if (board[0][0] == sym && board[1][1] == sym && board[2][2] == sym) return true;
-    if (board[0][2] == sym && board[1][1] == sym && board[2][0] == sym) return true;
+    if (board[0][0] == sym && board[1][1] == sym && board[2][2] == sym)
+        return true;
+
+    if (board[0][2] == sym && board[1][1] == sym && board[2][0] == sym)
+        return true;
 
     return false;
 }
@@ -48,6 +54,7 @@ bool InfinityXOBoard::is_draw(const bgf::Player<char>&) const {
 
 std::vector<bgf::Move<char>> InfinityXOBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
+
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < columns; ++j) {
             if (board[i][j] == ' ') {
@@ -55,6 +62,7 @@ std::vector<bgf::Move<char>> InfinityXOBoard::get_valid_moves(char symbol) const
             }
         }
     }
+
     return moves;
 }
 
@@ -64,25 +72,35 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> InfinityXOUI::setup_players() 
     std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
     char symbols[2] = {'X', 'O'};
 
-    display_message("=== Welcome to Infinity Tic-Tac-Toe! (Enter -1 -1 to quit to menu) ===");
+    display_message("=== Welcome to Infinity Tic-Tac-Toe! ===");
 
     for (int i = 0; i < 2; ++i) {
         std::string label = "Player " + std::to_string(i + 1) + " (" + symbols[i] + ")";
         std::string name = prompt_player_name(label);
 
         int choice = 0;
+
         while (true) {
             std::cout << "Choose " << label << " type:\n1. Human\n2. Random Computer\n> ";
-            if (std::cin >> choice && (choice == 1 || choice == 2)) break;
+
+            if (std::cin >> choice && (choice == 1 || choice == 2))
+                break;
+
             std::cout << "Invalid choice. Enter 1 or 2: ";
+
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         }
 
         if (choice == 1) {
-            players[i] = std::make_shared<bgf::Player<char>>(name, symbols[i], bgf::PlayerType::HUMAN);
-        } else {
-            players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, symbols[i]);
+            players[i] = std::make_shared<bgf::Player<char>>(
+                name, symbols[i], bgf::PlayerType::HUMAN
+            );
+        }
+        else {
+            players[i] = std::make_shared<bgf::RandomPlayer<char>>(
+                name, symbols[i]
+            );
         }
     }
 
@@ -97,17 +115,13 @@ std::optional<bgf::Move<char>> InfinityXOUI::get_human_move(
     while (true) {
         std::cout << player.get_name() << " ("
                   << player.get_symbol()
-                  << "), enter row and col (0-2), or -1 -1 to quit: ";
+                  << "), enter row and col (0-2): ";
 
         if (std::cin >> r >> c) {
+
             std::cin.ignore(
                 std::numeric_limits<std::streamsize>::max(), '\n'
             );
-
-           
-            if (r == -1 && c == -1) {
-                throw InfinityXOQuit{};
-            }
 
             return bgf::Move<char>(r, c, player.get_symbol());
         }
@@ -115,6 +129,7 @@ std::optional<bgf::Move<char>> InfinityXOUI::get_human_move(
         std::cout << "Invalid input. Please enter two numbers.\n";
 
         std::cin.clear();
+
         std::cin.ignore(
             std::numeric_limits<std::streamsize>::max(), '\n'
         );
